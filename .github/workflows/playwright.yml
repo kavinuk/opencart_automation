@@ -11,8 +11,8 @@ jobs:
     name: 'Playwright Tests'
     runs-on: ubuntu-latest
     container:
-      image: ://microsoft.com
-      options: --user 1001 --ipc=host
+      image: mcr.microsoft.com/playwright/python:v1.55.0-noble
+      options: --user 1001
     steps:
       - uses: actions/checkout@v5
       - name: Set up Python
