@@ -9,10 +9,14 @@ jobs:
     name: 'Playwright Tests'
     runs-on: ubuntu-latest
     container:
-      image: ://microsoft.com
+      image: mcr.microsoft.com/playwright/python:v1.55.0-noble
       options: --user 1001 --ipc=host
     steps:
       - uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
       - name: Install dependencies
         run: |
           python3 -m pip install --upgrade pip
