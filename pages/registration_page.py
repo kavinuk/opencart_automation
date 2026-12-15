@@ -14,6 +14,9 @@ class RegistrationPage:
        #check box and buttons
        self.chk_policy = page.locator('input[name="agree"]')
        self.continue_btn = page.locator("input[value='Continue']")
+       #warnings
+       self.privacy_warning= page.locator("div .alert-danger")
+       self.field_warning = page.locator("div.text-danger")
 
        #success msg after registration
        self.msg_confirmation = page.locator("h1:has-text('Your Account Has Been Created!')")
@@ -40,7 +43,10 @@ class RegistrationPage:
 
     def get_confirm_msg(self):
         return self.msg_confirmation
-
+    def get_privacy_warnings(self):
+        return self.privacy_warning
+    def get_fields_warnings(self):
+        return self.field_warning.all_inner_texts()
     #combined
     def complete_registration(self,user_data:dict):
         """

@@ -2,6 +2,6 @@
 [OK] Headless mode: False (headed=True)
 [INFO] Navigating to: https://tutorialsninja.com/demo/
 [TRACE] Tracing enabled - capturing screenshots and actions
-[RESULT] Test 'test_user_logout' result: [PASS]
-[SAVE] Trace saved: reports/traces/test_user_logout_trace.zip
+[RESULT] Test 'test_user_registration_without_mandatory_fields' result: [PASS]
+[SAVE] Trace saved: reports/traces/test_user_registration_without_mandatory_fields_trace.zip
 [CLEANUP] Closing browser context and stopping Playwright...
