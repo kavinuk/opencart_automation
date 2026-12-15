@@ -105,6 +105,7 @@ def browser_context(request):
     else:
         context = browser.new_context()
 
+
     # Yield the context for use in tests
     yield context
 
@@ -140,7 +141,9 @@ def page(request, browser_context):
         print("[TRACE] Tracing enabled - capturing screenshots and actions")
         browser_context.tracing.start(screenshots=True, snapshots=True, sources=True)
 
-
+    # Create and navigate to base URL
+    page = browser_context.new_page()
+    page.goto(base_url)
 
     # Yield the page to the test
     yield page
@@ -152,9 +155,6 @@ def page(request, browser_context):
     test_passed = hasattr(request.node, "rep_call") and  request.node.rep_call.passed
 
     print(f"[RESULT] Test '{test_name}' result: {'[PASS]' if test_passed else '[FAIL]'}")
-    # Create and navigate to base URL
-    page = browser_context.new_page()
-    page.goto(base_url)
 
     # Save and attach trace
     if tracing_option in ["on", "retain-on-failure"]:
