@@ -151,9 +151,9 @@ def page(request, browser_context):
     # After the test: manage artifacts (screenshots, videos, traces)
     # ------------------------------------------------------------------------
     test_name = request.node.name
-    test_failed = hasattr(request.node, "rep_call") and request.node.rep_call.failed
+    test_passed = hasattr(request.node, "rep_call") and  request.node.rep_call.passed
 
-    print(f"[RESULT] Test '{test_name}' result: {'[FAIL]' if test_failed else '[PASS]'}")
+    print(f"[RESULT] Test '{test_name}' result: {'[PASS]' if test_passed else '[FAIL]'}")
 
     # Save and attach trace
     if tracing_option in ["on", "retain-on-failure"]:
@@ -172,7 +172,7 @@ def page(request, browser_context):
         #     print("[ATTACH] Trace attached to Allure report")
 
     # Take screenshot if test failed
-    if test_failed and screenshot_option in ["on", "only-on-failure"]:
+    if test_passed and screenshot_option in ["on", "only-on-failure"]:
         screenshot_path = f"reports/screenshots/{test_name}.png"
         page.screenshot(path=screenshot_path)
         print(f"[SAVE] Screenshot saved: {screenshot_path}")
@@ -186,7 +186,7 @@ def page(request, browser_context):
         print("[ATTACH] Screenshot attached to Allure report")
 
     # Attach video if available and test failed
-    if test_failed and video_option in ["on", "retain-on-failure"]:
+    if test_passed and video_option in ["on", "retain-on-failure"]:
         video_path = page.video.path() if page.video else None
         if video_path and Path(video_path).exists():
             allure.attach.file(
