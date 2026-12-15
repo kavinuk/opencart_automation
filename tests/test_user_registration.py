@@ -66,6 +66,36 @@ def test_user_registration(page):
     expect(confirm_msg).to_contain_text("Your Account Has Been Created!")
     page.wait_for_timeout(5000)
 
+@pytest.mark.sanity
+@pytest.mark.regression
+def test_user_registration_without_mandatory_fields(page):
+    """
+    Automated Test Case: Verify that the registration form displays appropriate warnings when mandatory fields are left empty.
+    """
+    # --- Step 1: Create Page Object Instances ---
+    home_page = HomePage(page)
+    registration_page = RegistrationPage(page)
+
+    # --- Step 2: Navigate to Registration Page ---
+    home_page.click_my_account()
+    home_page.click_register()
+
+    # --- Step 3: Attempt to Submit the Form Without Filling Mandatory Fields ---
+    registration_page.click_continue()
+
+    # --- Step 4: Verify Warnings for Mandatory Fields ---
+    privacy_warning = registration_page.get_privacy_warnings()
+    field_warnings = registration_page.get_fields_warnings()
+    expect(privacy_warning).to_contain_text("Warning: You must agree to the Privacy Policy!")
+    expected_warnings =[
+        "First Name must be between 1 and 32 characters!",
+        "Last Name must be between 1 and 32 characters!",
+        "E-Mail Address does not appear to be valid!",
+        "Telephone must be between 3 and 32 characters!",
+        "Password must be between 4 and 20 characters!",
+    ]
+    assert field_warnings == expected_warnings
+    page.wait_for_timeout(5000)
 
 
 
