@@ -68,6 +68,7 @@ def test_invalid_user_login(page):
 @pytest.mark.sanity
 @pytest.mark.regression
 def test_valid_user_login(page):
+
     home_page = HomePage(page)
     login_page = LoginPage(page)
     my_account = MyAccount(page)
@@ -83,6 +84,22 @@ def test_valid_user_login(page):
     # --- Step 3: Verify Successful Login ---
     # Expect the "My Account" page heading to be visible
     expect(my_account.account_page_heading()).to_be_visible(timeout=3000)
+
+@pytest.mark.sanity
+@pytest.mark.regression
+def test_forget_passwords_link(page):
+    """
+            Automated Test Case: Verify that login is successful for valid user credentials.
+            """
+    home_page = HomePage(page)
+    login_page = LoginPage(page)
+    # --- Step 1: Navigate to Login Page ---
+    home_page.click_my_account()
+    home_page.click_login()
+    # --- Step 2: Verify Forget Password Link ---
+    login_page.verify_forget_pass_link()
+    #step 3: Click on Forget Password Link
+    login_page.get_forget_pass_link()
 
 
 

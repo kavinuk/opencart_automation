@@ -8,6 +8,7 @@ class LoginPage:
         self.txt_password = page.locator('#input-password')
         self.btn_login = page.locator("input[value='Login']")
         self.txt_error_message  = page.locator(".alert.alert-danger.alert-dismissible")
+        self.forget_password_link = page.locator("div .form-group a")
 
         #action details
 
@@ -31,6 +32,18 @@ class LoginPage:
             self.btn_login.click()
         except Exception as e:
             print(f"Exception while clicking login button : {e}")
+
+    def get_forget_pass_link(self):
+        try:
+            self.forget_password_link.click()
+        except Exception as e:
+            print(f"Exception while clicking forget password link : {e}")
+    def verify_forget_pass_link(self):
+        try:
+            return self.forget_password_link.is_visible()
+        except Exception as e:
+            print(f"Exception while verifying forget password link : {e}")
+            return False
 
     def login(self,email:str,password:str):
         self.set_email(email)

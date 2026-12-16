@@ -10,6 +10,7 @@ class HomePage:
         self.login_link = page.locator('a:has-text("Login")')
         self.search_box = page.locator("input[placeholder='Search']")
         self.search_button = page.locator('#search button[type="button"]')
+        self.logout_link = page.locator('li a:has-text("Logout")')
 
     def get_home_page_title(self):
         title = self.page.title()
@@ -31,6 +32,12 @@ class HomePage:
             self.login_link.click()
         except Exception as e:
             print(f"Exception while clicking 'login' : {e}")
+            raise
+    def click_logout(self):
+        try:
+            self.logout_link.click()
+        except Exception as e:
+            print(f"Exception while clicking 'logout' : {e}")
             raise
 
     def enter_product_name(self,product_name:str):

@@ -10,6 +10,7 @@ class SearchResultsPage:
         self.search_page_header = page.locator('#content h1',has_text="Search -")
         #link of products
         self.search_products = page.locator('h4 a')
+        self.product_not_present = page.locator('//p[text()="There is no product that matches the search criteria."]')
 
 
     def get_search_page_header(self):
@@ -52,7 +53,8 @@ class SearchResultsPage:
         except Exception as e:
             print(f"error while getting product count :{e}")
             return None
-
+    def get_msg_no_product(self):
+        return self.product_not_present
 
 
 

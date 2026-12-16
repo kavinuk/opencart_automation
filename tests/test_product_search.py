@@ -36,9 +36,21 @@ def test_product_search(page):
     expect(search_results.get_search_page_header()).to_be_visible(timeout=4000)
     expect(search_results.is_products_present(product_name)).to_be_visible(timeout=4000)
 
+@pytest.mark.sanity
+def test_not_present_product(page):
+    """
+    Validate searching with a non existing Product Name
+    """
+    home_page = HomePage(page)
+    search_results = SearchResultsPage(page)
+    product_name = Config.invalid_product_name
 
+    home_page.enter_product_name(product_name)
+    home_page.click_search()
+    page.wait_for_timeout(4000)
 
-
+    not_ava_product=search_results.get_msg_no_product()
+    expect(not_ava_product).to_contain_text("There is no product that matches the search criteria.",timeout=4000)
 
 
 

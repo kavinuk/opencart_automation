@@ -31,7 +31,7 @@ from pages.logout_page import LogoutPage
 from pages.home_page import HomePage
 from config import Config
 @pytest.mark.regression
-
+@pytest.mark.sanity
 def test_user_logout(page):
 
 # --- Step 1: Create Page Object Instances ---
@@ -62,5 +62,43 @@ def test_user_logout(page):
     expect(page).to_have_title("Your Store")
     page.wait_for_timeout(timeout=3000)
 
+@pytest.mark.sanity
+def test_logout_home_page(page):
+    """
+    Validate Logging out by selecting Logout option from 'My Account' dropmenu
+    """
+    home_page = HomePage(page)
+    my_account = MyAccount(page)
+    login_page = LoginPage(page)
+    logout_page = LogoutPage(page)
+
+    # Navigate to Login Page
+    home_page.click_my_account()
+    home_page.click_login()
+
+    # Enter Valid Credentials and Login
+    login_page.set_email(Config.email)
+    login_page.set_password(Config.password)
+    login_page.click_login()
+
+    # Verify 'My Account' Page is Displayed
+    expect(my_account.account_page_heading()).to_be_visible(timeout=3000)
+
+    # perform Logout Action
+    home_page.click_my_account()
+    page.wait_for_timeout(timeout=3000)
+    home_page.click_logout()
+
+
+    # Verify Logout Page is Displayed
+    expect(logout_page.get_continue_button()).to_be_visible(timeout=3000)
+
+    # --- Step 7: Click 'Continue' to Return to Home Page ---
+    logout_page.click_continue()
+
+
+
+    # Verify Navigation to Home Page by Checking Page Title
+    expect(page).to_have_title("Your Store")
 
 
