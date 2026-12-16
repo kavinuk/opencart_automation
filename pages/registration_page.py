@@ -17,6 +17,7 @@ class RegistrationPage:
        #warnings
        self.privacy_warning= page.locator("div .alert-danger")
        self.field_warning = page.locator("div.text-danger")
+       self.already_registered_warning = page.locator("div.alert.alert-danger:has-text('Warning: E-Mail Address is already registered!')")
 
        #success msg after registration
        self.msg_confirmation = page.locator("h1:has-text('Your Account Has Been Created!')")
@@ -47,6 +48,8 @@ class RegistrationPage:
         return self.privacy_warning
     def get_fields_warnings(self):
         return self.field_warning.all_inner_texts()
+    def get_already_registered_warnings(self):
+        return self.already_registered_warning
     #combined
     def complete_registration(self,user_data:dict):
         """
