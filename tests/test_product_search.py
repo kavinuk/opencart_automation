@@ -102,7 +102,7 @@ def test_search_criteria(page):
     """
     home_page = HomePage(page)
     search_results = SearchResultsPage(page)
-    product_name = "iphone"
+    product_name = Config.product_names
 
     home_page.enter_product_name(product_name="")
     home_page.click_search()

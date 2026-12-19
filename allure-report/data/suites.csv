@@ -1,31 +1,34 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
 "
 Automated Test Case: Verify that the registration form displays appropriate warnings when mandatory fields are left empty.
-","6594","test_user_registration_without_mandatory_fields","tests","2026-12-19","passed","2026-12-19","","test_user_registration","",""
-"
-Validate searching with an empty Product Name
-","4411","test_product_empty_search","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
+","6154","test_user_registration_without_mandatory_fields","tests","2026-12-19","passed","2026-12-19","","test_user_registration","",""
 "
 Automated Test Case: Verify that login is successful for valid user credentials.
-","472","test_forget_passwords_link","tests","2026-12-19","passed","2026-12-19","","test_user_login","",""
-"
-Validate searching after login
-","6286","test_search_after_login","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
-"","4300","test_product_search","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
-"
-Validate Logging out by selecting Logout option from 'My Account' dropmenu
-","5343","test_logout_home_page","tests","2026-12-19","passed","2026-12-19","","test_user_logout","",""
-"
-Automated Test Case: Verify that the registration form displays an appropriate warning when attempting to register with an already registered email address.
-","6192","test_user_register_with_existing_email","tests","2026-12-19","passed","2026-12-19","","test_user_registration","",""
-"
-Validate searching with a non existing Product Name
-","4257","test_not_present_product","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
-"","6952","test_valid_user_login","tests","2026-12-19","passed","2026-12-19","","test_user_login","",""
-"
-Automated Test Case: Verify that login fails for invalid user credentials.
-","1664","test_invalid_user_login","tests","2026-12-19","passed","2026-12-19","","test_user_login","",""
-"","5531","test_user_logout","tests","2026-12-19","passed","2026-12-19","","test_user_logout","",""
+","500","test_forget_passwords_link","tests","2026-12-19","passed","2026-12-19","","test_user_login","",""
 "
 Automated Test Case: Verify that a new user can successfully register an account.
-","6957","test_user_registration","tests","2026-12-19","passed","2026-12-19","","test_user_registration","",""
+","7968","test_user_registration","tests","2026-12-19","passed","2026-12-19","","test_user_registration","",""
+"
+Validate Logging out by selecting Logout option from 'My Account' dropmenu
+","6079","test_logout_home_page","tests","2026-12-19","passed","2026-12-19","","test_user_logout","",""
+"
+Validate searching with different search criteria
+","8605","test_search_criteria","tests","2026-12-19","broken","2026-12-19","","test_product_search","",""
+"
+Automated Test Case: Verify that login fails for invalid user credentials.
+","2009","test_invalid_user_login","tests","2026-12-19","passed","2026-12-19","","test_user_login","",""
+"
+Validate searching with a non existing Product Name
+","4269","test_not_present_product","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
+"","4379","test_product_search","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
+"","6998","test_valid_user_login","tests","2026-12-19","passed","2026-12-19","","test_user_login","",""
+"
+Validate searching with an empty Product Name
+","4280","test_product_empty_search","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
+"
+Automated Test Case: Verify that the registration form displays an appropriate warning when attempting to register with an already registered email address.
+","6145","test_user_register_with_existing_email","tests","2026-12-19","passed","2026-12-19","","test_user_registration","",""
+"
+Validate searching after login
+","6532","test_search_after_login","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
+"","5972","test_user_logout","tests","2026-12-19","passed","2026-12-19","","test_user_logout","",""
