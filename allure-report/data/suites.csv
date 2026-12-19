@@ -1,22 +1,25 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"
-Validate Logging out by selecting Logout option from 'My Account' dropmenu
-","5882","test_logout_home_page","tests","2026-12-16","passed","2026-12-16","","test_user_logout","",""
-"
-Validate searching with a non existing Product Name
-","4259","test_not_present_product","tests","2026-12-16","passed","2026-12-16","","test_product_search","",""
-"","6088","test_user_logout","tests","2026-12-16","passed","2026-12-16","","test_user_logout","",""
-"
-Automated Test Case: Verify that a new user can successfully register an account.
-","6993","test_user_registration","tests","2026-12-16","passed","2026-12-16","","test_user_registration","",""
-"","6538","test_valid_user_login","tests","2026-12-16","passed","2026-12-16","","test_user_login","",""
-"","4337","test_product_search","tests","2026-12-16","passed","2026-12-16","","test_product_search","",""
+"","6424","test_valid_user_login","tests","2026-12-16","passed","2026-12-16","","test_user_login","",""
 "
 Automated Test Case: Verify that login fails for invalid user credentials.
-","1934","test_invalid_user_login","tests","2026-12-16","passed","2026-12-16","","test_user_login","",""
-"
-Automated Test Case: Verify that login is successful for valid user credentials.
-","472","test_forget_passwords_link","tests","2026-12-16","passed","2026-12-16","","test_user_login","",""
+","1408","test_invalid_user_login","tests","2026-12-16","passed","2026-12-16","","test_user_login","",""
 "
 Automated Test Case: Verify that the registration form displays appropriate warnings when mandatory fields are left empty.
-","6425","test_user_registration_without_mandatory_fields","tests","2026-12-16","passed","2026-12-16","","test_user_registration","",""
+","6104","test_user_registration_without_mandatory_fields","tests","2026-12-16","passed","2026-12-16","","test_user_registration","",""
+"","4310","test_product_search","tests","2026-12-16","passed","2026-12-16","","test_product_search","",""
+"
+Automated Test Case: Verify that a new user can successfully register an account.
+","6643","test_user_registration","tests","2026-12-16","passed","2026-12-16","","test_user_registration","",""
+"
+Validate Logging out by selecting Logout option from 'My Account' dropmenu
+","4981","test_logout_home_page","tests","2026-12-16","passed","2026-12-16","","test_user_logout","",""
+"
+Validate searching with a non existing Product Name
+","4264","test_not_present_product","tests","2026-12-16","passed","2026-12-16","","test_product_search","",""
+"","4853","test_user_logout","tests","2026-12-16","passed","2026-12-16","","test_user_logout","",""
+"
+Automated Test Case: Verify that login is successful for valid user credentials.
+","475","test_forget_passwords_link","tests","2026-12-16","passed","2026-12-16","","test_user_login","",""
+"
+Automated Test Case: Verify that the registration form displays an appropriate warning when attempting to register with an already registered email address.
+","6551","test_user_register_with_existing_email","tests","2026-12-16","passed","2026-12-16","","test_user_registration","",""
