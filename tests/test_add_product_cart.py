@@ -20,11 +20,16 @@ Expected Result:
 The product should be successfully added to the shopping cart,
 and a visible confirmation message should appear.
 """
+import time
+
 import pytest
 from playwright.sync_api import expect
-from pages.home_page import HomePage
 from pages.search_results_page import SearchResultsPage
 from config import Config
+from pages.my_accounts import MyAccount
+from pages.home_page import HomePage
+from pages.login_page import LoginPage
+from pages.product_page import ProductPage
 @pytest.mark.regression
 def test_add_product_to_cart(page):
     # --- Test Data ---
@@ -47,6 +52,38 @@ def test_add_product_to_cart(page):
     # Ensure the success message appears within 3 seconds after adding the product
     expect(product_page.get_confirmation_message()).to_be_visible(timeout=4000)
 
+@pytest.mark.regression
+@pytest.mark.sanity
+def test_add_product_to_cart_from_wishlist(page):
+    home_page = HomePage(page)
+    login_page = LoginPage(page)
+    my_account = MyAccount(page)
+    product_page = ProductPage(page)
+
+    # --- Step 1: Navigate to Login Page ---
+    home_page.click_my_account()
+    home_page.click_login()
+    # --- Step 2: Enter Invalid Credentials ---
+    login_page.set_email(Config.email)
+    login_page.set_password(Config.password)
+    login_page.click_login()
+    # Wait for the page to load completely after login
+    time.sleep(5)
+    # --- Step 3: Verify Successful Login ---
+    # Expect the "My Account" page heading to be visible
+    expect(my_account.account_page_heading()).to_be_visible(timeout=3000)
+    # --- Step 4: Navigate to Wishlist ---
+    my_account.get_wish_list_link()
+    # --- Step 5: Add Product from Wishlist to Cart ---
+    my_account.add_cart_wishlist_product_to_cart(Config.product_name)
+    # --- Step 3: Set Quantity and Add to Cart ---
+    product_page.set_quantity(Config.product_quantity)
+    page.wait_for_timeout(4000)
+    product_page.add_to_cart()
+    page.wait_for_timeout(6000)
+    # --- Step 4: Verify Confirmation Message ---
+    # Ensure the success message appears within 3 seconds after adding the product
+    expect(product_page.get_confirmation_message()).to_be_visible(timeout=4000)
 
 
 

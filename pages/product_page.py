@@ -7,6 +7,7 @@ class ProductPage:
     def __init__(self, page):
         self.page = page
         #locators
+
         self.txt_quantity = page.locator("#input-quantity")
         self.btn_add_to_cart = page.locator("#button-cart")
         self.conf_msg = page.locator(".alert.alert-success.alert-dismissible")

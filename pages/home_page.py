@@ -11,6 +11,8 @@ class HomePage:
         self.search_box = page.locator("input[placeholder='Search']")
         self.search_button = page.locator('#search button[type="button"]')
         self.logout_link = page.locator('li a:has-text("Logout")')
+        self.wishlist_link = page.locator("span:has-text('Wish List')")
+        self.product_name_check = page.locator("tbody td:nth-child(2)")
 
     def get_home_page_title(self):
         title = self.page.title()
@@ -38,6 +40,12 @@ class HomePage:
             self.logout_link.click()
         except Exception as e:
             print(f"Exception while clicking 'logout' : {e}")
+            raise
+    def click_wishlist(self):
+        try:
+            self.wishlist_link.click()
+        except Exception as e:
+            print(f"Exception while clicking 'wishlist' : {e}")
             raise
 
     def enter_product_name(self,product_name:str):
