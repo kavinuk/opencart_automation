@@ -9,6 +9,7 @@ class ShoppingCartPage:
         #locators
         self.lbl_total_price = page.locator('//*[@id="content"]//div//table//strong[text()="Total:"]//following::td')
         self.btn_checkout = page.locator("a[class='btn btn-primary']")
+        self.check_product_name = page.locator(".table-responsive  tbody tr td:nth-child(2)")
 
     def get_total_price(self):
         try:
@@ -30,4 +31,11 @@ class ShoppingCartPage:
             return self.btn_checkout
         except Exception as e:
             print(f"Error in verifying shopping cart page load : {e}")
+            return None
+
+    def get_product_name(self):
+        try:
+            return self.check_product_name
+        except Exception as e:
+            print(f"Error in getting product name from shopping cart page : {e}")
             return None

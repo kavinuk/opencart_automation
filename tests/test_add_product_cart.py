@@ -30,6 +30,9 @@ from pages.my_accounts import MyAccount
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
 from pages.product_page import ProductPage
+from pages.shopping_cart_page import ShoppingCartPage
+
+
 @pytest.mark.regression
 def test_add_product_to_cart(page):
     # --- Test Data ---
@@ -55,6 +58,13 @@ def test_add_product_to_cart(page):
 @pytest.mark.regression
 @pytest.mark.sanity
 def test_add_product_to_cart_from_wishlist(page):
+    """
+    Automated Test Case: Add Product to Cart from Wishlist
+    This test case automates the process of logging in, navigating to the wishlist,
+    and adding a product from the wishlist to the shopping cart.
+    :param page:
+    :return:
+    """
     home_page = HomePage(page)
     login_page = LoginPage(page)
     my_account = MyAccount(page)
@@ -86,6 +96,42 @@ def test_add_product_to_cart_from_wishlist(page):
     expect(product_page.get_confirmation_message()).to_be_visible(timeout=4000)
 
 
+@pytest.mark.sanity
+def test_add_product_to_cart_view_shopping_cart(page):
+    """
+    Automated Test Case: Add Product to Cart and View Shopping Cart
+    This test case automates the process of searching for a product, adding it to the cart,
+    and then viewing the shopping cart to verify the added product.
+    :param page:
+    :return:
+    """
+    # --- Test Data ---
+    product_name = Config.product_name
+    quantity = Config.product_quantity
+    # --- Page Object Initialization ---
+    home_page = HomePage(page)
+    search_page = SearchResultsPage(page)
+    shopping_cart_page = ShoppingCartPage(page)
+    # --- Step 1: Search for a Product ---
+    home_page.enter_product_name(product_name)
+    home_page.click_search()
+    page.wait_for_timeout(4000)
+    # --- Step 2: Select the Product from Search Results ---
+    product_page = search_page.select_product(product_name)
+    # --- Step 3: Set Quantity and Add to Cart ---
+    product_page.set_quantity(quantity)
+    product_page.add_to_cart()
+    page.wait_for_timeout(4000)
+    # --- Step 4: Verify Confirmation Message ---
+    # Ensure the success message appears within 3 seconds after adding the product
+    expect(product_page.get_confirmation_message()).to_be_visible(timeout=4000)
+    #click cart items to navigate to shopping cart page
+    product_page.click_items_to_navigate_to_cart()
+    page.wait_for_timeout(4000)
+    product_page.click_view_cart()
+    page.wait_for_timeout(4000)
+    # --- Step 5: Verify Product in Shopping Cart ---
+    expect(shopping_cart_page.get_product_name()).to_contain_text(product_name, timeout=4000)
 
 
 
