@@ -9,3 +9,4 @@ class Config:
     product_quantity= "1"
     total_price = "$122.00"
     invalid_product_name = "fitbit"
+    product_name1 = "MacBook"

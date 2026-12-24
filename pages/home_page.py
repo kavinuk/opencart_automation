@@ -13,6 +13,9 @@ class HomePage:
         self.logout_link = page.locator('li a:has-text("Logout")')
         self.wishlist_link = page.locator("span:has-text('Wish List')")
         self.product_name_check = page.locator("tbody td:nth-child(2)")
+        self.product_name_display = page.locator("h4")
+        self.cart_home_button = page.get_by_text("Add to Cart")
+        self.shopping_cart_link_msg_home = page.locator('.alert a:nth-child(3)')
 
     def get_home_page_title(self):
         title = self.page.title()
@@ -59,4 +62,21 @@ class HomePage:
             self.search_button.click()
         except Exception as e:
             print(f"Exception while clicking 'search' button : {e}")
+            raise
+    def click_add_to_cart_home(self,product_name1:str):
+        try:
+            for i in range(self.product_name_display.count()):
+                name = self.product_name_display.nth(i).inner_text()
+                if name == product_name1:
+                    self.cart_home_button.nth(i).click()
+                    break
+        except Exception as e:
+            print(f"Exception while clicking 'add to cart' for product '{product_name1}' : {e}")
+            raise
+
+    def click_shopping_cart_link_msg_home(self):
+        try:
+            self.shopping_cart_link_msg_home.click()
+        except Exception as e:
+            print(f"Exception while clicking 'shopping cart link message' on home page : {e}")
             raise

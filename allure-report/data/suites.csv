@@ -1,34 +1,48 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","4306","test_product_search","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
-"
-Automated Test Case: Verify that the registration form displays an appropriate warning when attempting to register with an already registered email address.
-","6326","test_user_register_with_existing_email","tests","2026-12-19","passed","2026-12-19","","test_user_registration","",""
-"","6766","test_valid_user_login","tests","2026-12-19","passed","2026-12-19","","test_user_login","",""
-"","5340","test_user_logout","tests","2026-12-19","passed","2026-12-19","","test_user_logout","",""
-"
-Validate searching with different search criteria
-","8526","test_search_criteria","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
-"
-Validate searching with a non existing Product Name
-","4268","test_not_present_product","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
-"
-Automated Test Case: Verify that login is successful for valid user credentials.
-","519","test_forget_passwords_link","tests","2026-12-19","passed","2026-12-19","","test_user_login","",""
-"
-Validate Logging out by selecting Logout option from 'My Account' dropmenu
-","5663","test_logout_home_page","tests","2026-12-19","passed","2026-12-19","","test_user_logout","",""
-"
-Automated Test Case: Verify that a new user can successfully register an account.
-","7047","test_user_registration","tests","2026-12-19","passed","2026-12-19","","test_user_registration","",""
-"
-Automated Test Case: Verify that the registration form displays appropriate warnings when mandatory fields are left empty.
-","6312","test_user_registration_without_mandatory_fields","tests","2026-12-19","passed","2026-12-19","","test_user_registration","",""
 "
 Validate searching with an empty Product Name
-","4236","test_product_empty_search","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
+","4275","test_product_empty_search","tests","2026-12-21","passed","2026-12-21","","test_product_search","",""
 "
-Validate searching after login
-","6454","test_search_after_login","tests","2026-12-19","passed","2026-12-19","","test_product_search","",""
+Automated Test Case: Add Product to Cart and View Shopping Cart
+This test case automates the process of searching for a product, adding it to the cart,
+and then viewing the shopping cart to verify the added product.
+:param page:
+:return:
+","17385","test_add_product_to_cart_view_shopping_cart","tests","2026-12-21","passed","2026-12-21","","test_add_product_cart","",""
+"
+Automated Test Case: Verify that the registration form displays an appropriate warning when attempting to register with an already registered email address.
+","6648","test_user_register_with_existing_email","tests","2026-12-21","passed","2026-12-21","","test_user_registration","",""
 "
 Automated Test Case: Verify that login fails for invalid user credentials.
-","2037","test_invalid_user_login","tests","2026-12-19","passed","2026-12-19","","test_user_login","",""
+","2765","test_invalid_user_login","tests","2026-12-21","passed","2026-12-21","","test_user_login","",""
+"
+Validate Logging out by selecting Logout option from 'My Account' dropmenu
+","5201","test_logout_home_page","tests","2026-12-21","passed","2026-12-21","","test_user_logout","",""
+"","5682","test_user_logout","tests","2026-12-21","passed","2026-12-21","","test_user_logout","",""
+"
+Validate searching with different search criteria
+","8819","test_search_criteria","tests","2026-12-21","passed","2026-12-21","","test_product_search","",""
+"
+Validate searching after login
+","7235","test_search_after_login","tests","2026-12-21","passed","2026-12-21","","test_product_search","",""
+"
+Automated Test Case: Verify that login is successful for valid user credentials.
+","1359","test_forget_passwords_link","tests","2026-12-21","passed","2026-12-21","","test_user_login","",""
+"
+Automated Test Case: Verify that the registration form displays appropriate warnings when mandatory fields are left empty.
+","6287","test_user_registration_without_mandatory_fields","tests","2026-12-21","passed","2026-12-21","","test_user_registration","",""
+"
+Automated Test Case: Verify that a new user can successfully register an account.
+","7418","test_user_registration","tests","2026-12-21","passed","2026-12-21","","test_user_registration","",""
+"
+Validate searching with a non existing Product Name
+","4290","test_not_present_product","tests","2026-12-21","passed","2026-12-21","","test_product_search","",""
+"","4278","test_product_search","tests","2026-12-21","passed","2026-12-21","","test_product_search","",""
+"
+Automated Test Case: Add Product to Cart from Wishlist
+This test case automates the process of logging in, navigating to the wishlist,
+and adding a product from the wishlist to the shopping cart.
+:param page:
+:return:
+","18970","test_add_product_to_cart_from_wishlist","tests","2026-12-21","passed","2026-12-21","","test_add_product_cart","",""
+"","7172","test_valid_user_login","tests","2026-12-21","passed","2026-12-21","","test_user_login","",""

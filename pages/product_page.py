@@ -13,6 +13,7 @@ class ProductPage:
         self.conf_msg = page.locator(".alert.alert-success.alert-dismissible")
         self.btn_items = page.locator("#cart")
         self.link_view_cart = page.locator('strong:has-text("View Cart")')
+        self.shopping_cart_link_msg = page.locator('.alert a:nth-child(2)')
 
 
     #quantity
@@ -49,6 +50,13 @@ class ProductPage:
             return ShoppingCartPage(self.page)
         except Exception as e:
             print(f"error while click view cart button :{e}")
+            raise
+
+    def click_shopping_cart_link_msg(self):
+        try:
+            self.shopping_cart_link_msg.click()
+        except Exception as e:
+            print(f"error while click shopping cart link message :{e}")
             raise
     #combined
     def add_product_to__cart(self,quantity:str):

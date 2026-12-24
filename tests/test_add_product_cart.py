@@ -133,6 +133,69 @@ def test_add_product_to_cart_view_shopping_cart(page):
     # --- Step 5: Verify Product in Shopping Cart ---
     expect(shopping_cart_page.get_product_name()).to_contain_text(product_name, timeout=4000)
 
+@pytest.mark.sanity
+def test_add_product_to_cart_view_shopping_cart_link_msg(page):
+    """
+    Automated Test Case: Add Product to Cart and View Shopping Cart via Link Message
+    This test case automates the process of searching for a product, adding it to the cart,
+    and then viewing the shopping cart using the link message to verify the added product.
+    :param page:
+    :return:
+    """
+    # --- Test Data ---
+    product_name = Config.product_name
+    quantity = Config.product_quantity
+    # --- Page Object Initialization ---
+    home_page = HomePage(page)
+    search_page = SearchResultsPage(page)
+    shopping_cart_page = ShoppingCartPage(page)
+    # --- Step 1: Search for a Product ---
+    home_page.enter_product_name(product_name)
+    home_page.click_search()
+    page.wait_for_timeout(4000)
+    # --- Step 2: Select the Product from Search Results ---
+    product_page = search_page.select_product(product_name)
+    # --- Step 3: Set Quantity and Add to Cart ---
+    product_page.set_quantity(quantity)
+    product_page.add_to_cart()
+    page.wait_for_timeout(4000)
+    # --- Step 4: Verify Confirmation Message ---
+    # Ensure the success message appears within 3 seconds after adding the product
+    expect(product_page.get_confirmation_message()).to_be_visible(timeout=4000)
+    #click shopping cart link message to navigate to shopping cart page
+    product_page.click_shopping_cart_link_msg()
+    page.wait_for_timeout(4000)
+    # --- Step 5: Verify Product in Shopping Cart ---
+    expect(shopping_cart_page.get_product_name()).to_contain_text(product_name, timeout=4000)
+
+
+@pytest.mark.sanity
+def test_add_product_to_cart_home(page):
+    """
+    Automated Test Case: Add Product to Cart from Home Page
+    This test case automates the process of searching for a product on the home page,
+    adding it to the cart, and then viewing the shopping cart to verify the added product.
+    :param page:
+    :return:
+    """
+    # --- Test Data ---
+    product_name1 = Config.product_name1
+
+    # --- Page Object Initialization ---
+    home_page = HomePage(page)
+    shopping_cart_page = ShoppingCartPage(page)
+    product_page = ProductPage(page)
+    #click add to cart from home page
+    home_page.click_add_to_cart_home(product_name1)
+    page.wait_for_timeout(4000)
+    #verify confirmation message and click shopping cart link message to navigate to shopping cart page
+    expect(product_page.get_confirmation_message()).to_be_visible(timeout=4000)
+    home_page.click_shopping_cart_link_msg_home()
+    page.wait_for_timeout(4000)
+    # --- Step 5: Verify Product in Shopping Cart ---
+    expect(shopping_cart_page.get_product_name()).to_contain_text(product_name1, timeout=4000)
+
+
 
 
 

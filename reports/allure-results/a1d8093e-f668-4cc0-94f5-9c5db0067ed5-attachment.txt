@@ -1,0 +1,16 @@
+[OK] Starting browser: chromium
+[OK] Headless mode: False (headed=True)
+[INFO] Navigating to: https://tutorialsninja.com/demo/
+[TRACE] Tracing enabled - capturing screenshots and actions
+Exception while clicking 'add to cart' for product 'MacBook' : Locator.click: Error: strict mode violation: get_by_text("Add to Cart") resolved to 4 elements:
+    1) <span class="hidden-xs hidden-sm hidden-md">Add to Cart</span> aka get_by_role("button", name=" Add to Cart").first
+    2) <span class="hidden-xs hidden-sm hidden-md">Add to Cart</span> aka get_by_role("button", name=" Add to Cart").nth(1)
+    3) <span class="hidden-xs hidden-sm hidden-md">Add to Cart</span> aka get_by_role("button", name=" Add to Cart").nth(2)
+    4) <span class="hidden-xs hidden-sm hidden-md">Add to Cart</span> aka get_by_role("button", name=" Add to Cart").nth(3)
+
+Call log:
+  - waiting for get_by_text("Add to Cart")
+
+[RESULT] Test 'test_add_product_to_cart_home' result: [FAIL]
+[SAVE] Trace saved: reports/traces/test_add_product_to_cart_home_trace.zip
+[CLEANUP] Closing browser context and stopping Playwright...
