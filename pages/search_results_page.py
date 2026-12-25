@@ -37,7 +37,7 @@ class SearchResultsPage:
             count = self.search_products.count()
             for i in range(count):
                 product = self.search_products.nth(i)
-                title = self.search_products.text_content()
+                title = product.text_content()
                 if title and title.strip() == product_name:
                     product.click()
                     return ProductPage(self.page)

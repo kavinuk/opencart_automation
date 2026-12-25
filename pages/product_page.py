@@ -14,6 +14,14 @@ class ProductPage:
         self.btn_items = page.locator("#cart")
         self.link_view_cart = page.locator('strong:has-text("View Cart")')
         self.shopping_cart_link_msg = page.locator('.alert a:nth-child(2)')
+        self.product_name_visible = page.locator("#content div h1")
+        self.product_code_visible = page.locator("li:has-text('Product Code:')")
+        self.product_brand_visible = page.locator("li:has-text('Brand:')")
+        self.stock_status_visible = page.locator("li:has-text('Availability')")
+        self.price_with_tax_visible = page.locator("li h2")
+        self.price_without_tax_visible = page.locator("li:has-text('Tax')")
+
+
 
 
     #quantity
@@ -67,8 +75,42 @@ class ProductPage:
         except Exception as e:
             print(f"error in add_product_to_cart_workflow:{e}")
             raise
-
-
+    def get_product_visible_name(self):
+        try:
+            return self.product_name_visible
+        except Exception as e:
+            print(f"error while getting product name :{e}")
+            return None
+    def get_product_visible_code(self):
+        try:
+            return self.product_code_visible
+        except Exception as e:
+            print(f"error while getting product code :{e}")
+            return None
+    def get_product_visible_brand(self):
+        try:
+            return self.product_brand_visible
+        except Exception as e:
+            print(f"error while getting product brand :{e}")
+            return None
+    def get_product_visible_stock_status(self):
+        try:
+            return self.stock_status_visible
+        except Exception as e:
+            print(f"error while getting product stock status :{e}")
+            return None
+    def get_product_visible_price_with_tax(self):
+        try:
+            return self.price_with_tax_visible
+        except Exception as e:
+            print(f"error while getting product price with tax :{e}")
+            return None
+    def get_product_visible_price_without_tax(self):
+        try:
+            return self.price_without_tax_visible
+        except Exception as e:
+            print(f"error while getting product price without tax :{e}")
+            return None
 
 
 

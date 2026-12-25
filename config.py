@@ -10,3 +10,8 @@ class Config:
     total_price = "$122.00"
     invalid_product_name = "fitbit"
     product_name1 = "MacBook"
+    product_code = "Product 16"
+    product_brand = "Apple"
+    available_stock_status = "Out Of Stock"
+    price = "$602.00"
+    ex_price = "$500.00"
