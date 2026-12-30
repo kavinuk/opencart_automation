@@ -79,7 +79,7 @@ def test_product_display_price(page):
     search_page = SearchResultsPage(page)
     product_page = ProductPage(page)
 
-    # --- Step 1: Search for a Product ---
+    # --- Step 1: Search for a Product ---fff
     home_page.enter_product_name(product_name)
     home_page.click_search()
     page.wait_for_timeout(4000)

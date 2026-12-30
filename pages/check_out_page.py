@@ -21,13 +21,14 @@ class CheckOutPage:
         self.btn_continue_shipping_address = page.locator("#button-shipping-method")
         self.chkbox_terms = page.locator('input[name="agree"]')
         self.btn_continue_payment_method = page.locator('#button-payment-method')
-        self.lbl_total_price = page.locator('strong:has-text("Total:") + td')
+        self.lbl_total_price = page.locator('tfoot tr:nth-child(3) td:nth-child(2)')
         self.btn_confirm_order = page.locator('#button-confirm')
         self.lbl_order_con_msg = page.locator('#content h1')
+        self.title = page.locator('#content h1')
 
     def get_checkout_page_title(self):
         try:
-            return self.page.title()
+            return self.title
         except Exception as e:
             print(f"exception while getting checkout page title: {e}")
             return None

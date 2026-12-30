@@ -16,6 +16,7 @@ class HomePage:
         self.product_name_display = page.locator("h4")
         self.cart_home_button = page.get_by_text("Add to Cart")
         self.shopping_cart_link_msg_home = page.locator('.alert a:nth-child(3)')
+        self.check_out_home = page.locator('a[title="Checkout"]')
 
     def get_home_page_title(self):
         title = self.page.title()
@@ -79,4 +80,17 @@ class HomePage:
             self.shopping_cart_link_msg_home.click()
         except Exception as e:
             print(f"Exception while clicking 'shopping cart link message' on home page : {e}")
+            raise
+
+    def click_check_out_button(self):
+        try:
+            self.check_out_home.click()
+        except Exception as e:
+            print(f"Exception while clicking 'check out' button : {e}")
+            raise
+    def verify_check_out(self):
+        try:
+            return self.check_out_home
+        except Exception as e:
+            print(f"Exception while getting 'check out' button : {e}")
             raise

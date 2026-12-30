@@ -18,6 +18,13 @@ class ShoppingCartPage:
             print(f"Unable to retrieve total price: {e}")
             return None
 
+    def view_checkout_button(self):
+        try:
+            return self.btn_checkout
+        except Exception as e:
+            print(f"Error in getting checkout button from shopping cart page : {e}")
+            return None
+
 
     def click_on_checkout(self):
         try:
