@@ -9,6 +9,15 @@ class MyAccount:
         self.wish_list_link = page.locator('a[id="wishlist-total"]')
         self.product_wishlist = page.locator('.table-responsive  tbody tr td:nth-child(2)')
         self.wish_list_cart = page.locator("td i[class='fa fa-shopping-cart']")
+        self.my_account_dropdown = page.locator('a[title="My Account"]')
+        self.my_account_option = page.locator('.dropdown-menu-right li:nth-child(1)')
+        self.site_map = page.locator("footer a:has-text('Site Map')")
+        self.my_account_site_map = page.locator("#content a:has-text('My Account')")
+        self.right_col_order_history = page.locator(".list-group a:has-text('Order History')")
+        self.right_col_my_account = page.locator(".list-group a:has-text('My Account')")
+        self.breadcrumb_items = page.locator("ul.breadcrumb li")
+        self.breadcrumb_home_link = page.locator("ul.breadcrumb li:nth-child(1) a")
+        self.breadcrumb_account_link = page.locator("ul.breadcrumb li:nth-child(2) a")
 
     def account_page_heading(self):
 
@@ -50,4 +59,64 @@ class MyAccount:
             print(f"Error while adding wishlist product to cart: {e}")
             raise e
 
+    def click_my_account_dropdown(self):
+        try:
+            self.my_account_dropdown.click()
+        except Exception as e:
+            print(f"Error while clicking My Account dropdown: {e}")
+            raise e
 
+
+    def get_my_account_option(self):
+        try:
+            return self.my_account_option
+        except Exception as e:
+            print(f"Error while getting My Account option: {e}")
+            raise e
+
+    def click_site_map(self):
+        try:
+            self.site_map.click()
+        except Exception as e:
+            print(f"Error while clicking Site Map link: {e}")
+            raise e
+
+    def click_my_account_site_map(self):
+        try:
+            self.my_account_site_map.click()
+        except Exception as e:
+            print(f"Error while clicking My Account link in Site Map: {e}")
+            raise e
+
+    def click_right_col_order_history(self):
+        try:
+            self.right_col_order_history.click()
+        except Exception as e:
+            print(f"Error while clicking Order History link in right column: {e}")
+            raise e
+
+    def click_right_col_my_account(self):
+        try:
+            self.right_col_my_account.click()
+        except Exception as e:
+            print(f"Error while clicking My Account link in right column: {e}")
+            raise e
+
+    def get_breadcrumb_items(self):
+        try:
+            return self.breadcrumb_items
+        except Exception as e:
+            print(f"Error while getting breadcrumb items: {e}")
+            raise e
+    def get_breadcrumb_home_link(self):
+        try:
+            return self.breadcrumb_home_link
+        except Exception as e:
+            print(f"Error while getting breadcrumb home link: {e}")
+            raise e
+    def get_breadcrumb_account_link(self):
+        try:
+            return self.breadcrumb_account_link
+        except Exception as e:
+            print(f"Error while getting breadcrumb account link: {e}")
+            raise e
