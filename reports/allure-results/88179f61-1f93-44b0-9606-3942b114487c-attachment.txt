@@ -1,0 +1,11 @@
+[OK] Starting browser: chromium
+[OK] Headless mode: False (headed=True)
+[INFO] Navigating to: https://tutorialsninja.com/demo/
+[TRACE] Tracing enabled - capturing screenshots and actions
+Error while clicking Account Information link in Site Map: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("a:has-text('Account Information')")
+
+[RESULT] Test 'test_my_account_info_site_map' result: [FAIL]
+[SAVE] Trace saved: reports/traces/test_my_account_info_site_map_trace.zip
+[CLEANUP] Closing browser context and stopping Playwright...

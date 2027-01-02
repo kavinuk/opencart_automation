@@ -18,6 +18,11 @@ class MyAccount:
         self.breadcrumb_items = page.locator("ul.breadcrumb li")
         self.breadcrumb_home_link = page.locator("ul.breadcrumb li:nth-child(1) a")
         self.breadcrumb_account_link = page.locator("ul.breadcrumb li:nth-child(2) a")
+        self.edit_account_info_link = page.locator("#content li a:has-text('Edit your account information')")
+        self.my_account_info_heading = page.locator("h1:has-text('My Account Information')")
+        self.right_col_edit_account = page.locator(".list-group a:has-text('Edit Account')")
+        self.account_info_site_map = page.locator("a:has-text('Account Information')")
+
 
     def account_page_heading(self):
 
@@ -119,4 +124,39 @@ class MyAccount:
             return self.breadcrumb_account_link
         except Exception as e:
             print(f"Error while getting breadcrumb account link: {e}")
+            raise e
+
+    def click_my_account_option_dropdown(self):
+        try:
+            self.my_account_option.click()
+        except Exception as e:
+            print(f"Error while clicking My Account option in dropdown: {e}")
+            raise e
+
+    def click_edit_account_info_link(self):
+        try:
+            self.edit_account_info_link.click()
+        except Exception as e:
+            print(f"Error while clicking Edit Account Info link: {e}")
+            raise e
+
+    def get_my_account_info_heading(self):
+        try:
+            return self.my_account_info_heading
+        except Exception as e:
+            print(f"Error while getting My Account Information heading: {e}")
+            raise e
+
+    def click_right_col_edit_account(self):
+        try:
+            self.right_col_edit_account.click()
+        except Exception as e:
+            print(f"Error while clicking Edit Account link in right column: {e}")
+            raise e
+
+    def click_my_account_info_site_map(self):
+        try:
+            self.account_info_site_map.click()
+        except Exception as e:
+            print(f"Error while clicking Account Information link in Site Map: {e}")
             raise e
