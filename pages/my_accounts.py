@@ -22,7 +22,13 @@ class MyAccount:
         self.my_account_info_heading = page.locator("h1:has-text('My Account Information')")
         self.right_col_edit_account = page.locator(".list-group a:has-text('Edit Account')")
         self.account_info_site_map = page.locator("a:has-text('Account Information')")
-
+        self.first_name_account_info = page.locator("#input-firstname")
+        self.last_name_account_info = page.locator("#input-lastname")
+        self.email_account_info = page.locator("#input-email")
+        self.telephone_account_info = page.locator("#input-telephone")
+        self.continue_button_account_info = page.locator("input[value='Continue']")
+        self.success_msg_account_info = page.locator(".alert.alert-success.alert-dismissible")
+        self.login_dropdown = page.locator('.dropdown-menu a:has-text("Login")')
 
     def account_page_heading(self):
 
@@ -159,4 +165,53 @@ class MyAccount:
             self.account_info_site_map.click()
         except Exception as e:
             print(f"Error while clicking Account Information link in Site Map: {e}")
+            raise e
+
+    def set_first_name(self, first_name: str):
+        try:
+            self.first_name_account_info.fill(first_name)
+        except Exception as e:
+            print(f"Error while setting first name: {e}")
+            raise e
+
+    def set_last_name(self, last_name: str):
+        try:
+            self.last_name_account_info.fill(last_name)
+        except Exception as e:
+            print(f"Error while setting last name: {e}")
+            raise e
+
+    def set_email(self, email: str):
+        try:
+            self.email_account_info.fill(email)
+        except Exception as e:
+            print(f"Error while setting email: {e}")
+            raise e
+
+    def set_telephone(self, telephone: str):
+        try:
+            self.telephone_account_info.fill(telephone)
+        except Exception as e:
+            print(f"Error while setting telephone: {e}")
+            raise e
+
+    def click_continue_button(self):
+        try:
+            self.continue_button_account_info.click()
+        except Exception as e:
+            print(f"Error while clicking Continue button: {e}")
+            raise e
+
+    def get_success_msg_account_info(self):
+        try:
+            return self.success_msg_account_info
+        except Exception as e:
+            print(f"Error while getting success message after updating account info: {e}")
+            raise e
+
+    def click_login_dropdown(self):
+        try:
+            self.login_dropdown.click()
+        except Exception as e:
+            print(f"Error while clicking Login dropdown: {e}")
             raise e

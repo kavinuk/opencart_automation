@@ -1,0 +1,14 @@
+[OK] Starting browser: chromium
+[OK] Headless mode: False (headed=True)
+[INFO] Navigating to: https://tutorialsninja.com/demo/
+[TRACE] Tracing enabled - capturing screenshots and actions
+Error while clicking Login dropdown: Locator.click: Error: strict mode violation: locator("ul a:has-text(\"Login\")") resolved to 2 elements:
+    1) <a href="https://tutorialsninja.com/demo/index.php?route=account/login">Login</a> aka locator("#top-links").get_by_role("link", name="Login")
+    2) <a href="https://tutorialsninja.com/demo/index.php?route=account/login">Login</a> aka get_by_role("link", name="Login").nth(1)
+
+Call log:
+  - waiting for locator("ul a:has-text(\"Login\")")
+
+[RESULT] Test 'test_edit_account_info_fields' result: [FAIL]
+[SAVE] Trace saved: reports/traces/test_edit_account_info_fields_trace.zip
+[CLEANUP] Closing browser context and stopping Playwright...

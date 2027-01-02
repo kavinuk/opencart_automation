@@ -27,4 +27,11 @@ class Config:
     state = "Tamil Nadu"
     delivery_method = "Please use the delivery method as per your convenience."
     totals = "$105.00"
+    first_names = "John"
+    last_names = "Hooper"
+    emails ="john.hoopsen@example.com"
+    email1 ="jim@mail.com"
+    password1 = "Jim@123"
+
+
 

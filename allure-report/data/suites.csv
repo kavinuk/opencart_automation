@@ -1,106 +1,112 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","7066","test_valid_user_login","tests","2027-01-01","passed","2027-01-01","","test_user_login","",""
-"","4281","test_product_search","tests","2027-01-01","passed","2027-01-01","","test_product_search","",""
 "
-Automated Test Case: Add Product to Cart and View Shopping Cart via Link Message
-This test case automates the process of searching for a product, adding it to the cart,
-and then viewing the shopping cart using the link message to verify the added product.
+Automated Test Case: Verify that the My Account dropdown is functional and displays the correct options.","6719","test_my_account_dropdown","tests","2027-01-02","passed","2027-01-02","","test_my_accounts","",""
+"
+Automated Test Case: Verify that the Order History link in the right column is functional and navigates to the correct page.
+","7612","test_my_account_order_history","tests","2027-01-02","passed","2027-01-02","","test_my_accounts","",""
+"
+Automated Test Case: Verify that the My Account link in the site map is functional and navigates to the correct page.
+","7318","test_my_account_site_map","tests","2027-01-02","passed","2027-01-02","","test_my_accounts","",""
+"","5011","test_product_search","tests","2027-01-02","passed","2027-01-02","","test_product_search","",""
+"","6263","test_valid_user_login","tests","2027-01-02","passed","2027-01-02","","test_user_login","",""
+"
+Automated test case : verify the checkout from home page
 :param page:
 :return:
-","13757","test_add_product_to_cart_view_shopping_cart_link_msg","tests","2027-01-01","passed","2027-01-01","","test_add_product_cart","",""
+","4513","test_checkout_page_from_home_page","tests","2027-01-02","passed","2027-01-02","","test_check_out","",""
 "
-Automated Test Case: Verify that the registration form displays appropriate warnings when mandatory fields are left empty.
-","7234","test_user_registration_without_mandatory_fields","tests","2027-01-01","passed","2027-01-01","","test_user_registration","",""
+Automated Test Case: Verify that the My Account edit info functionality works correctly.","9007","test_my_account_edit_info","tests","2027-01-02","passed","2027-01-02","","test_my_account_info","",""
+"
+Automated Test Case: Verify that the registration form displays an appropriate warning when attempting to register with an already registered email address.
+","7032","test_user_register_with_existing_email","tests","2027-01-02","passed","2027-01-02","","test_user_registration","",""
+"
+Automated Test Case: Verify that login fails for invalid user credentials.
+","1603","test_invalid_user_login","tests","2027-01-02","passed","2027-01-02","","test_user_login","",""
+"
+Automated Test Case: Place Order
+This test case automates the process of placing an order for a product.
+It includes searching for a product, adding it to the cart, proceeding to checkout,
+and completing the order placement.
+","25215","test_place_order","tests","2027-01-02","passed","2027-01-02","","test_check_out","",""
+"
+Automated Test Case: Verify that the My Account Information link in Site Map functionality works correctly.","9683","test_my_account_info_site_map","tests","2027-01-02","passed","2027-01-02","","test_my_account_info","",""
+"
+Validate searching with an empty Product Name
+","4282","test_product_empty_search","tests","2027-01-02","passed","2027-01-02","","test_product_search","",""
 "
 Automated Test Case: Add Product to Cart from Wishlist
 This test case automates the process of logging in, navigating to the wishlist,
 and adding a product from the wishlist to the shopping cart.
 :param page:
 :return:
-","20519","test_add_product_to_cart_from_wishlist","tests","2027-01-01","passed","2027-01-01","","test_add_product_cart","",""
+","19212","test_add_product_to_cart_from_wishlist","tests","2027-01-02","passed","2027-01-02","","test_add_product_cart","",""
 "
-Automated test case : verify the checkout from home page
-:param page:
-:return:
-","4383","test_checkout_page_from_home_page","tests","2027-01-01","passed","2027-01-01","","test_check_out","",""
+Automated Test Case: Verify that login is successful for valid user credentials.
+","459","test_forget_passwords_link","tests","2027-01-02","passed","2027-01-02","","test_user_login","",""
 "
 Automated Test Case: Add Product to Cart from Home Page
 This test case automates the process of searching for a product on the home page,
 adding it to the cart, and then viewing the shopping cart to verify the added product.
 :param page:
 :return:
-","8314","test_add_product_to_cart_home","tests","2027-01-01","passed","2027-01-01","","test_add_product_cart","",""
-"
-Automated Test Case: Product Display Verification
-This test case automates the process of searching for a product and verifying its display on the product page.
-:param page:
-:return:
-","4904","test_product_display","tests","2027-01-01","passed","2027-01-01","","test_product_display","",""
+","8338","test_add_product_to_cart_home","tests","2027-01-02","passed","2027-01-02","","test_add_product_cart","",""
 "
 Automated Test Case: Verify that the breadcrumbs on the My Account page are functional and navigate to the correct pages.
-","11311","test_my_account_breadcrumbs","tests","2027-01-01","passed","2027-01-01","","test_my_accounts","",""
-"
-Validate searching with different search criteria
-","8684","test_search_criteria","tests","2027-01-01","passed","2027-01-01","","test_product_search","",""
-"
-Automated Test Case: Place Order
-This test case automates the process of placing an order for a product.
-It includes searching for a product, adding it to the cart, proceeding to checkout,
-and completing the order placement.
-","26019","test_place_order","tests","2027-01-01","passed","2027-01-01","","test_check_out","",""
-"
-Validate searching after login
-","6343","test_search_after_login","tests","2027-01-01","passed","2027-01-01","","test_product_search","",""
-"
-Validate Logging out by selecting Logout option from 'My Account' dropmenu
-","4905","test_logout_home_page","tests","2027-01-01","passed","2027-01-01","","test_user_logout","",""
+","6901","test_my_account_breadcrumbs","tests","2027-01-02","passed","2027-01-02","","test_my_accounts","",""
 "
 Automated Test Case: Product Price Display Verification
 This test case automates the process of searching for a product and verifying its price display on the product page.
 :param page:
 :return:
-","5808","test_product_display_price","tests","2027-01-01","passed","2027-01-01","","test_product_display","",""
+","5325","test_product_display_price","tests","2027-01-02","passed","2027-01-02","","test_product_display","",""
 "
-Automated Test Case: Verify Checkout Page Title
-This test case verifies that the title of the checkout page is displayed correctly.
-","18346","test_checkout_page_title","tests","2027-01-01","passed","2027-01-01","","test_check_out","",""
+Automated Test Case: Verify that the right column Edit Account link functionality works correctly.","8660","test_right_col_edit_account","tests","2027-01-02","passed","2027-01-02","","test_my_account_info","",""
+"
+Automated Test Case: Product Stock Display Verification
+This test case automates the process of searching for a product and verifying its stock status on the product page.
+:param page:
+:return:
+","5275","test_product_display_stock","tests","2027-01-02","passed","2027-01-02","","test_product_display","",""
+"
+Automated Test Case: Verify that a new user can successfully register an account.
+","7134","test_user_registration","tests","2027-01-02","passed","2027-01-02","","test_user_registration","",""
 "
 Automated Test Case: Add Product to Cart and View Shopping Cart
 This test case automates the process of searching for a product, adding it to the cart,
 and then viewing the shopping cart to verify the added product.
 :param page:
 :return:
-","17791","test_add_product_to_cart_view_shopping_cart","tests","2027-01-01","passed","2027-01-01","","test_add_product_cart","",""
+","18421","test_add_product_to_cart_view_shopping_cart","tests","2027-01-02","passed","2027-01-02","","test_add_product_cart","",""
 "
-Automated Test Case: Product Stock Display Verification
-This test case automates the process of searching for a product and verifying its stock status on the product page.
+Validate searching with different search criteria
+","8527","test_search_criteria","tests","2027-01-02","passed","2027-01-02","","test_product_search","",""
+"
+Automated Test Case: Verify Checkout Page Title
+This test case verifies that the title of the checkout page is displayed correctly.
+","12968","test_checkout_page_title","tests","2027-01-02","failed","2027-01-02","","test_check_out","",""
+"
+Validate Logging out by selecting Logout option from 'My Account' dropmenu
+","5531","test_logout_home_page","tests","2027-01-02","passed","2027-01-02","","test_user_logout","",""
+"
+Automated Test Case: Verify that the registration form displays appropriate warnings when mandatory fields are left empty.
+","8215","test_user_registration_without_mandatory_fields","tests","2027-01-02","passed","2027-01-02","","test_user_registration","",""
+"
+Automated Test Case: Product Display Verification
+This test case automates the process of searching for a product and verifying its display on the product page.
 :param page:
 :return:
-","4820","test_product_display_stock","tests","2027-01-01","passed","2027-01-01","","test_product_display","",""
-"
-Automated Test Case: Verify that the My Account dropdown is functional and displays the correct options.","7401","test_my_account_dropdown","tests","2027-01-01","passed","2027-01-01","","test_my_accounts","",""
-"
-Automated Test Case: Verify that login fails for invalid user credentials.
-","1859","test_invalid_user_login","tests","2027-01-01","passed","2027-01-01","","test_user_login","",""
-"
-Automated Test Case: Verify that the Order History link in the right column is functional and navigates to the correct page.
-","8431","test_my_account_order_history","tests","2027-01-01","passed","2027-01-01","","test_my_accounts","",""
-"
-Validate searching with an empty Product Name
-","4314","test_product_empty_search","tests","2027-01-01","passed","2027-01-01","","test_product_search","",""
-"
-Automated Test Case: Verify that login is successful for valid user credentials.
-","453","test_forget_passwords_link","tests","2027-01-01","passed","2027-01-01","","test_user_login","",""
-"","5112","test_user_logout","tests","2027-01-01","passed","2027-01-01","","test_user_logout","",""
-"
-Automated Test Case: Verify that the My Account link in the site map is functional and navigates to the correct page.
-","7494","test_my_account_site_map","tests","2027-01-01","passed","2027-01-01","","test_my_accounts","",""
-"
-Automated Test Case: Verify that the registration form displays an appropriate warning when attempting to register with an already registered email address.
-","6343","test_user_register_with_existing_email","tests","2027-01-01","passed","2027-01-01","","test_user_registration","",""
-"
-Automated Test Case: Verify that a new user can successfully register an account.
-","6762","test_user_registration","tests","2027-01-01","passed","2027-01-01","","test_user_registration","",""
+","5327","test_product_display","tests","2027-01-02","passed","2027-01-02","","test_product_display","",""
 "
 Validate searching with a non existing Product Name
-","4299","test_not_present_product","tests","2027-01-01","passed","2027-01-01","","test_product_search","",""
+","4271","test_not_present_product","tests","2027-01-02","passed","2027-01-02","","test_product_search","",""
+"","5043","test_user_logout","tests","2027-01-02","passed","2027-01-02","","test_user_logout","",""
+"
+Automated Test Case: Add Product to Cart and View Shopping Cart via Link Message
+This test case automates the process of searching for a product, adding it to the cart,
+and then viewing the shopping cart using the link message to verify the added product.
+:param page:
+:return:
+","14136","test_add_product_to_cart_view_shopping_cart_link_msg","tests","2027-01-02","passed","2027-01-02","","test_add_product_cart","",""
+"
+Validate searching after login
+","6211","test_search_after_login","tests","2027-01-02","passed","2027-01-02","","test_product_search","",""
